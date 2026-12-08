@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu &amp; Pesanan — Warung Pusaka Rasa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#FAF6F0] text-[#2C1410] overflow-x-hidden">
+
+  <!-- Header Navigasi 3 Halaman -->
+  <header class="bg-[#5C1212] text-white px-4 md:px-8 py-4 shadow-lg sticky top-0 z-30 border-b border-amber-500/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="index.html" class="bg-[#7F1D1D] hover:bg-[#450A0A] border border-amber-400/30 px-3 py-2 rounded-xl text-xs font-bold text-amber-100 transition shrink-0">
+          ← Beranda
+        </a>
+        <div class="min-w-0">
+          <span class="text-xs uppercase tracking-wider text-amber-300 font-bold" id="badge-order-type">Dine In</span>
+          <h1 class="font-black text-lg text-amber-50 leading-tight" id="txt-menu-header">Pilih Menu Tradisional</h1>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-2 text-xs md:text-sm font-bold">
+        <a href="index.html" class="px-3 py-2 rounded-xl text-amber-50 hover:bg-[#7F1D1D] transition">Beranda</a>
+        <a href="menu.html" class="px-3 py-2 rounded-xl bg-amber-400 text-[#450A0A]">Menu &amp; Pesan</a>
+        <a href="riwayat.html" class="px-3 py-2 rounded-xl text-amber-50 hover:bg-[#7F1D1D] transition">Riwayat</a>
+      </nav>
+
+      <div class="w-full md:w-72">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Cari nasi liwet, empal, klepon, teh manis..."
+          class="w-full px-4 py-2 rounded-xl text-[#2C1410] bg-[#FFFDF9] placeholder-stone-400 focus:outline-none focus:ring-4 focus:ring-amber-400 text-sm font-medium"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama: Sidebar Kategori + Grid Menu -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row">
+    <aside class="w-full md:w-64 bg-[#FFFDF9] border-b md:border-b-0 md:border-r border-amber-900/15 p-3.5 flex md:flex-col gap-2 overflow-x-auto md:sticky md:top-[76px] md:h-[calc(100vh-76px)] z-20">
+      <button type="button" data-cat="all" class="cat-btn active-cat flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition">
+        <span>🔥</span> <span id="cat-all">Semua Menu</span>
+      </button>
+      <button type="button" data-cat="makanan-berat" class="cat-btn flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition">
+        <span>🍛</span> <span>Makanan Berat</span>
+      </button>
+      <button type="button" data-cat="jajanan" class="cat-btn flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition">
+        <span>🍡</span> <span>Jajanan Pasar</span>
+      </button>
+      <button type="button" data-cat="minuman" class="cat-btn flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm whitespace-nowrap transition">
+        <span>🍵</span> <span id="cat-drinks">Minuman Tradisional</span>
+      </button>
+    </aside>
+
+    <main class="flex-1 p-4 md:p-6 pb-32">
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5"></div>
+    </main>
+  </div>
+
+  <!-- Bottom Cart Bar -->
+  <div class="fixed bottom-0 inset-x-0 bg-[#FFFDF9] border-t-2 border-amber-500/30 shadow-[0_-8px_25px_rgba(44,20,16,0.1)] p-4 z-30">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="relative bg-[#5C1212] text-amber-300 w-12 h-12 rounded-2xl flex items-center justify-center font-black text-xl shadow">
+          🛒
+          <span id="cart-badge" class="absolute -top-2 -right-2 bg-amber-400 text-[#450A0A] text-xs font-black w-6 h-6 rounded-full flex items-center justify-center shadow">
+            0
+          </span>
+        </div>
+        <div>
+          <p class="text-xs text-stone-500 font-semibold" id="txt-total-label">Total Sementara</p>
+          <p id="cart-total-bar" class="text-xl md:text-2xl font-black text-[#2C1410]">Rp 0</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="btn-view-order"
+        disabled
+        class="bg-amber-400 disabled:bg-stone-300 disabled:text-stone-500 hover:bg-amber-500 text-[#450A0A] font-black px-6 md:px-8 py-3.5 rounded-2xl text-base md:text-lg shadow-md transition active:scale-95"
+      >
+        <span id="txt-review-btn">Lihat Pesanan</span> →
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Kustomisasi Menu (Dinamis sesuai Kategori + Catatan Request Pelanggan) -->
+  <div id="custom-modal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-[2px] z-40 flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-amber-500/30 animate-pop">
+      <div class="relative h-52 bg-stone-200">
+        <img id="modal-img" src="" alt="Menu" class="w-full h-full object-cover" />
+        <button type="button" id="close-custom-modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#FFFDF9]/95 text-[#2C1410] font-black text-lg shadow hover:bg-[#7F1D1D] hover:text-white transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 max-h-[68vh] overflow-y-auto">
+        <div class="flex justify-between items-start gap-2 mb-2">
+          <h2 id="modal-title" class="text-2xl font-black text-[#2C1410]">Nama Menu</h2>
+          <span id="modal-base-price" class="text-lg font-black text-[#8B1E1E] shrink-0">Rp 0</span>
+        </div>
+        <p id="modal-desc" class="text-sm text-stone-600 mb-5">Deskripsi menu</p>
+
+        <!-- Pilihan Porsi / Ukuran -->
+        <div class="mb-5">
+          <p id="modal-size-label" class="font-bold text-sm text-[#2C1410] mb-2">Pilih Porsi:</p>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="size" id="radio-size-std" value="Porsi Standar" data-extra="0" checked class="peer hidden size-radio" />
+              <div class="border-2 border-stone-200 peer-checked:border-[#8B1E1E] peer-checked:bg-amber-50 rounded-2xl p-3 text-center transition">
+                <p id="label-size-std" class="font-bold text-sm text-[#2C1410]">Porsi Standar</p>
+                <p class="text-xs text-stone-500">+ Rp 0</p>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="size" id="radio-size-lrg" value="Porsi Jumbo" data-extra="8000" class="peer hidden size-radio" />
+              <div class="border-2 border-stone-200 peer-checked:border-[#8B1E1E] peer-checked:bg-amber-50 rounded-2xl p-3 text-center transition">
+                <p id="label-size-lrg" class="font-bold text-sm text-[#2C1410]">Porsi Jumbo</p>
+                <p id="extra-size-lrg" class="text-xs text-[#8B1E1E] font-semibold">+ Rp 8.000</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Opsi Khusus Teh Manis: Penyajian (Ice / Hot) -->
+        <div id="temp-section" class="hidden mb-5">
+          <p class="font-bold text-sm text-[#2C1410] mb-2">Pilihan Penyajian:</p>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="temp" value="Ice (Dingin)" checked class="peer hidden temp-radio" />
+              <div class="border-2 border-stone-200 peer-checked:border-[#8B1E1E] peer-checked:bg-amber-50 rounded-2xl p-3 text-center transition">
+                <p class="font-bold text-sm text-[#2C1410]">🧊 Ice</p>
+                <p class="text-xs text-stone-500">Sajikan dingin</p>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="temp" value="Hot (Panas)" class="peer hidden temp-radio" />
+              <div class="border-2 border-stone-200 peer-checked:border-[#8B1E1E] peer-checked:bg-amber-50 rounded-2xl p-3 text-center transition">
+                <p class="font-bold text-sm text-[#2C1410]">☕ Hot</p>
+                <p class="text-xs text-stone-500">Sajikan hangat/panas</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Opsi Khusus Minuman Manis: Tingkat Gula (Less / Normal) -->
+        <div id="sugar-section" class="hidden mb-5">
+          <p class="font-bold text-sm text-[#2C1410] mb-2">Pilihan Tingkat Gula:</p>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="sugar" value="Normal Sugar" checked class="peer hidden sugar-radio" />
+              <div class="border-2 border-stone-200 peer-checked:border-[#8B1E1E] peer-checked:bg-amber-50 rounded-2xl p-3 text-center transition">
+                <p class="font-bold text-sm text-[#2C1410]">Normal Sugar</p>
+                <p class="text-xs text-stone-500">Manis standar</p>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="sugar" value="Less Sugar" class="peer hidden sugar-radio" />
+              <div class="border-2 border-stone-200 peer-checked:border-[#8B1E1E] peer-checked:bg-amber-50 rounded-2xl p-3 text-center transition">
+                <p class="font-bold text-sm text-[#2C1410]">Less Sugar</p>
+                <p class="text-xs text-stone-500">Sedikit gula</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Pelengkap Tambahan Dinamis (Otomatis disembunyikan untuk Cemilan/Jajanan) -->
+        <div id="addons-section" class="mb-5">
+          <p class="font-bold text-sm text-[#2C1410] mb-2">Pelengkap Tambahan (Opsional):</p>
+          <div id="addons-container" class="space-y-2"></div>
+        </div>
+
+        <!-- Catatan Request Pelanggan untuk Setiap Menu -->
+        <div class="mb-5">
+          <label for="item-note-input" class="block font-bold text-sm text-[#2C1410] mb-1.5">
+            Catatan / Request Khusus Menu (Opsional):
+          </label>
+          <input
+            type="text"
+            id="item-note-input"
+            placeholder="Contoh: Sambal dipisah, kelapa dipisah, jangan terlalu panas..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm text-[#2C1410] focus:outline-none focus:border-[#8B1E1E]"
+          />
+        </div>
+
+        <!-- Jumlah & Tombol Tambah -->
+        <div class="flex items-center justify-between gap-4 pt-3 border-t border-stone-200">
+          <div class="flex items-center gap-3 bg-amber-100/70 rounded-2xl p-1.5">
+            <button type="button" id="modal-qty-minus" class="w-9 h-9 rounded-xl bg-white font-black text-lg text-[#2C1410] shadow-xs hover:bg-stone-100">-</button>
+            <span id="modal-qty" class="font-black text-lg w-6 text-center">1</span>
+            <button type="button" id="modal-qty-plus" class="w-9 h-9 rounded-xl bg-white font-black text-lg text-[#2C1410] shadow-xs hover:bg-stone-100">+</button>
+          </div>
+
+          <button type="button" id="confirm-add-cart" class="flex-1 bg-[#7F1D1D] hover:bg-[#5C1212] text-amber-100 font-black py-3.5 px-5 rounded-2xl shadow-lg transition active:scale-95">
+            Tambah • <span id="modal-total-btn" class="text-amber-300">Rp 0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Keranjang, Form Validasi & Pembayaran -->
+  <div id="checkout-modal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-[2px] z-40 flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-amber-500/30 flex flex-col max-h-[92vh]">
+      <div class="bg-[#5C1212] text-white px-6 py-4 flex justify-between items-center border-b border-amber-500/30">
+        <div>
+          <h2 class="text-xl font-black text-amber-300">Tinjau Pesanan &amp; Data Pemesan</h2>
+          <p class="text-xs text-amber-100/80" id="checkout-order-type">Tipe: Dine In</p>
+        </div>
+        <button type="button" id="close-checkout-modal" class="w-9 h-9 rounded-full bg-[#7F1D1D] hover:bg-[#450A0A] font-bold">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-5">
+        <div id="cart-items-list" class="space-y-3"></div>
+
+        <!-- Form Pemesan dengan Validasi -->
+        <form id="order-form" novalidate class="space-y-3 bg-[#FAF6F0] p-4 rounded-2xl border border-amber-900/15">
+          <p class="text-xs font-extrabold text-[#5C1212] uppercase tracking-wide">Data Pemesan (Wajib Diisi)</p>
+
+          <div>
+            <label for="customer-name" class="block text-xs font-bold text-[#2C1410] mb-1">Nama Pemesan *</label>
+            <input type="text" id="customer-name" placeholder="Contoh: Rahmawati" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm" />
+            <small id="err-name" class="text-red-700 text-xs font-semibold block mt-1"></small>
+          </div>
+
+          <div>
+            <label for="customer-contact" class="block text-xs font-bold text-[#2C1410] mb-1">No. Meja / No. WhatsApp *</label>
+            <input type="text" id="customer-contact" placeholder="Contoh: Meja 05 atau 0859..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm" />
+            <small id="err-contact" class="text-red-700 text-xs font-semibold block mt-1"></small>
+          </div>
+
+          <!-- Fitur jQuery: SlideToggle Catatan Keseluruhan -->
+          <div>
+            <button type="button" id="toggle-note-btn" class="text-xs font-bold text-[#7F1D1D] underline">
+              + Tambah Catatan Tambahan Pesanan (Alat Makan / Kemasan)
+            </button>
+            <div id="note-box" class="hidden mt-2">
+              <textarea id="order-note" rows="2" placeholder="Contoh: Minta sendok plastik 2, bungkus terpisah..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-sm"></textarea>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 text-sm pt-2 border-t border-amber-900/15">
+            <div class="flex justify-between text-stone-600">
+              <span>Subtotal</span>
+              <span id="summary-subtotal" class="font-semibold">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span>Pajak Kedai (PB1 10%)</span>
+              <span id="summary-tax" class="font-semibold">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-lg font-black text-[#2C1410] pt-2 border-t border-amber-900/15">
+              <span>Total Bayar</span>
+              <span id="summary-grand-total" class="text-[#8B1E1E]">Rp 0</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-stone-600 uppercase mb-2">Metode Pembayaran:</p>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="payment" value="QRIS" checked class="peer hidden" />
+                <div class="border-2 border-stone-200 peer-checked:border-[#8B1E1E] peer-checked:bg-amber-50 rounded-xl p-2 text-center text-xs font-bold bg-white">
+                  📱 QRIS
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="payment" value="Kartu Debit/Kredit" class="peer hidden" />
+                <div class="border-2 border-stone-200 peer-checked:border-[#8B1E1E] peer-checked:bg-amber-50 rounded-xl p-2 text-center text-xs font-bold bg-white">
+                  💳 Kartu EDC
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="payment" value="Bayar di Kasir" class="peer hidden" />
+                <div class="border-2 border-stone-200 peer-checked:border-[#8B1E1E] peer-checked:bg-amber-50 rounded-xl p-2 text-center text-xs font-bold bg-white">
+                  💵 Kasir
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-amber-400 hover:bg-amber-500 text-[#450A0A] font-black py-3.5 rounded-2xl text-base shadow-lg transition active:scale-95">
+            Bayar &amp; Simpan Struk
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Struk & Nomor Antrean Setelah Bayar -->
+  <section id="receipt-screen" class="hidden fixed inset-0 bg-[#1F0707]/90 z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] rounded-3xl max-w-md w-full p-6 md:p-8 text-center shadow-2xl border-2 border-amber-400">
+      <div class="w-14 h-14 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center text-2xl mx-auto mb-3 font-black">
+        ✓
+      </div>
+      <h2 class="text-2xl font-black text-[#2C1410]">Pesanan Diterima!</h2>
+      <p class="text-sm text-stone-500 mb-4">Pesanan telah tersimpan ke riwayat transaksi</p>
+
+      <div class="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-300 text-[#450A0A] rounded-2xl py-4 px-4 mb-4 border-2 border-dashed border-[#7F1D1D]">
+        <p class="text-xs font-black uppercase tracking-widest">Nomor Antrean</p>
+        <p id="queue-number" class="text-4xl font-black mt-1">A-01</p>
+        <p id="receipt-meta" class="text-xs font-bold mt-1">Dine In • QRIS</p>
+      </div>
+
+      <div id="receipt-items" class="text-left text-xs space-y-2 border-y border-dashed border-stone-300 py-3 mb-4 max-h-44 overflow-y-auto"></div>
+
+      <div class="flex justify-between font-black text-base mb-5">
+        <span>Total Dibayar</span>
+        <span id="receipt-total" class="text-[#8B1E1E]">Rp 0</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <a href="riwayat.html" class="bg-[#2C1410] hover:bg-black text-amber-100 font-bold py-3 rounded-2xl text-sm flex items-center justify-center">
+          Lihat Riwayat
+        </a>
+        <button type="button" id="btn-finish-order" class="bg-[#7F1D1D] hover:bg-[#5C1212] text-white font-black py-3 rounded-2xl text-sm">
+          Pesan Lagi
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

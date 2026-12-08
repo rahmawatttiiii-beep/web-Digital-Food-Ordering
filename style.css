@@ -1,0 +1,43 @@
+/* Gaya khusus untuk kategori aktif, palet Royal Nusantara Heritage & animasi modal */
+.cat-btn {
+  background-color: #f5efe6;
+  color: #4a2518;
+  border: 1px solid rgba(120, 53, 15, 0.12);
+}
+
+.cat-btn:hover {
+  background-color: #fde8d7;
+  color: #7f1d1d;
+}
+
+.active-cat {
+  background: linear-gradient(135deg, #7f1d1d, #5c1212) !important;
+  color: #fcd34d !important;
+  border-color: #f59e0b !important;
+  box-shadow: 0 6px 16px rgba(92, 18, 18, 0.25);
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.2s ease-out forwards;
+}
+
+aside::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+
+aside::-webkit-scrollbar-thumb {
+  background-color: #d6c5b3;
+  border-radius: 9999px;
+}

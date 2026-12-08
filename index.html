@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warung Pusaka Rasa — Kedai Makanan Tradisional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#FAF6F0] text-[#2C1410] overflow-x-hidden">
+
+  <!-- Header Navigasi 3 Halaman -->
+  <header class="bg-[#5C1212] text-white sticky top-0 z-30 shadow-lg border-b border-amber-500/30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-[#450A0A] font-black text-xl flex items-center justify-center shadow-md border border-amber-200">
+          PR
+        </div>
+        <div class="min-w-0">
+          <p class="font-extrabold text-amber-300 text-base tracking-wide leading-tight break-words">WARUNG PUSAKA RASA</p>
+          <p class="text-xs text-amber-100/80">Kedai Makanan Tradisional</p>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-2 text-sm font-bold">
+        <a href="index.html" class="px-3.5 py-2 rounded-xl bg-amber-400 text-[#450A0A] shadow-xs">Beranda</a>
+        <a href="menu.html" class="px-3.5 py-2 rounded-xl text-amber-50 hover:bg-[#7F1D1D] transition">Menu &amp; Pesan</a>
+        <a href="riwayat.html" class="px-3.5 py-2 rounded-xl text-amber-50 hover:bg-[#7F1D1D] transition">Riwayat</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="btn-lang-id" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-400 text-[#450A0A]">ID</button>
+        <button type="button" id="btn-lang-en" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#7F1D1D] text-amber-100 hover:bg-[#991B1B]">EN</button>
+        <a href="menu.html" class="bg-amber-400 hover:bg-amber-300 text-[#450A0A] px-3.5 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 shadow">
+          🛒 <span id="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Layar Sambutan & Pilih Tipe Pesanan -->
+  <section class="min-h-[88vh] flex flex-col justify-center bg-gradient-to-b from-[#6B1414] via-[#4A0E0E] to-[#260909] text-white px-4 py-12 relative">
+    <div class="max-w-4xl mx-auto w-full text-center">
+      <div class="w-44 h-44 md:w-52 md:h-52 mx-auto mb-6 rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-400/90 bg-[#3B0A0A]">
+        <img
+          src="img/logoo.jpeg"
+          alt="Warung Pusaka Rasa"
+          onerror="this.src='https://placehold.co/400x400/FBBF24/450A0A?text=Pusaka+Rasa'"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <span class="inline-block px-4 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-widest uppercase mb-3">
+        Warisan Kuliner Nusantara
+      </span>
+      <h1 id="txt-welcome-title" class="text-3xl md:text-5xl font-black tracking-tight text-amber-50 mb-3">
+        Cita Rasa Tradisional Hangat &amp; Praktis
+      </h1>
+      <p id="txt-welcome-sub" class="text-amber-100/80 text-base md:text-lg mb-9 max-w-2xl mx-auto">
+        Pilih cara pemesanan Anda untuk mulai memilih aneka hidangan khas Nusantara
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
+        <button type="button" id="btn-dine-in" class="group bg-[#FFFDF9] text-[#2C1410] rounded-3xl p-6 shadow-2xl hover:scale-[1.02] active:scale-95 transition flex flex-col items-center border-4 border-amber-400/30 hover:border-amber-400">
+          <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mb-3 text-3xl group-hover:bg-amber-400 group-hover:text-[#450A0A] transition">
+            🍽️
+          </div>
+          <span id="txt-dine-in" class="text-xl font-black">Makan di Sini</span>
+          <span class="text-xs text-stone-500 mt-1">Dine In</span>
+        </button>
+
+        <button type="button" id="btn-take-away" class="group bg-[#FFFDF9] text-[#2C1410] rounded-3xl p-6 shadow-2xl hover:scale-[1.02] active:scale-95 transition flex flex-col items-center border-4 border-amber-400/30 hover:border-amber-400">
+          <div class="w-16 h-16 rounded-2xl bg-red-100 text-red-900 flex items-center justify-center mb-3 text-3xl group-hover:bg-amber-400 group-hover:text-[#450A0A] transition">
+            🛍️
+          </div>
+          <span id="txt-take-away" class="text-xl font-black">Bawa Pulang</span>
+          <span class="text-xs text-stone-500 mt-1">Take Away</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
